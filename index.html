@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luminary Agency — Creative Marketing Studio</title>
+<meta name="description" content="Gen Z-powered creative marketing agency blending content creation, branding, web design, and social strategy for brands that move culture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & ROOT ───────────────────────────────────────────── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+img{display:block;max-width:100%}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+
+:root{
+  --cream:#FAF7F2;
+  --blush:#F2E8E1;
+  --blush2:#EDE0D6;
+  --rose:#C4867A;
+  --rose-dark:#A86E63;
+  --deep:#1A1410;
+  --gold:#BFA07A;
+  --muted:#7A6E68;
+  --border:rgba(26,20,16,0.12);
+  --border-light:rgba(26,20,16,0.07);
+  --white:#FFFFFF;
+
+  --font-display:'Cormorant Garamond',serif;
+  --font-body:'DM Sans',sans-serif;
+  --font-mono:'Space Mono',monospace;
+
+  --nav-h:72px;
+  --ease:cubic-bezier(0.25,0.46,0.45,0.94);
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
+}
+
+body{
+  font-family:var(--font-body);
+  background:var(--cream);
+  color:var(--deep);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── CUSTOM CURSOR ──────────────────────────────────────────── */
+.cursor{
+  position:fixed;width:10px;height:10px;
+  background:var(--rose);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform 0.1s var(--ease),width 0.3s var(--ease),height 0.3s var(--ease),background 0.3s;
+  mix-blend-mode:multiply;
+}
+.cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1px solid var(--rose);border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:transform 0.18s var(--ease),width 0.3s var(--ease),height 0.3s var(--ease),opacity 0.3s,border-color 0.3s;
+  opacity:0.6;
+}
+body:has(a:hover) .cursor,
+body:has(button:hover) .cursor{width:20px;height:20px;background:var(--deep)}
+body:has(a:hover) .cursor-ring,
+body:has(button:hover) .cursor-ring{width:52px;height:52px;opacity:0.3}
+
+/* ── NOISE OVERLAY ──────────────────────────────────────────── */
+body::after{
+  content:'';position:fixed;inset:0;z-index:9997;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:0.4;
+}
+
+/* ── NAV ────────────────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 56px;
+  background:rgba(250,247,242,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:0.5px solid var(--border-light);
+  transition:background 0.4s,border-color 0.4s;
+}
+nav.scrolled{background:rgba(250,247,242,0.97);border-color:var(--border)}
+.nav-logo{
+  font-family:var(--font-display);font-size:26px;font-weight:600;
+  letter-spacing:0.04em;color:var(--deep);
+  display:flex;align-items:baseline;gap:2px;
+}
+.nav-logo .dot{color:var(--rose);font-size:32px;line-height:0;position:relative;top:4px}
+.nav-links{display:flex;align-items:center;gap:40px}
+.nav-links a{
+  font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--muted);position:relative;padding-bottom:2px;
+  transition:color 0.2s;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;width:0;height:1px;
+  background:var(--rose);transition:width 0.3s var(--ease);
+}
+.nav-links a:hover{color:var(--deep)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  background:var(--deep);color:var(--cream);
+  padding:11px 28px;font-size:12px;font-weight:500;
+  letter-spacing:0.1em;text-transform:uppercase;
+  transition:background 0.25s,transform 0.15s;
+}
+.nav-cta:hover{background:var(--rose);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:8px}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--deep);transition:all 0.3s}
+
+/* ── MOBILE NAV ─────────────────────────────────────────────── */
+.mobile-nav{
+  position:fixed;inset:0;z-index:999;
+  background:var(--deep);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:40px;
+  opacity:0;pointer-events:none;transform:translateY(-20px);
+  transition:all 0.4s var(--ease-out);
+}
+.mobile-nav.open{opacity:1;pointer-events:all;transform:translateY(0)}
+.mobile-nav a{
+  font-family:var(--font-display);font-size:48px;font-weight:300;
+  color:var(--cream);letter-spacing:0.02em;
+  transition:color 0.2s;
+}
+.mobile-nav a:hover{color:var(--rose);font-style:italic}
+.mobile-nav .close-btn{
+  position:absolute;top:24px;right:24px;
+  color:var(--cream);font-size:32px;line-height:1;
+}
+
+/* ── PAGE SECTIONS ──────────────────────────────────────────── */
+.page{display:none}
+.page.active{display:block}
+
+/* ── HERO ───────────────────────────────────────────────────── */
+.hero{
+  min-height:100vh;display:grid;
+  grid-template-columns:1fr 1fr;
+  position:relative;overflow:hidden;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:calc(var(--nav-h) + 80px) 56px 80px;
+  position:relative;z-index:2;
+}
+.hero-tag{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--rose);
+  border:0.5px solid currentColor;padding:6px 14px;
+  display:inline-block;margin-bottom:36px;width:fit-content;
+  animation:fadeUp 0.8s var(--ease-out) 0.2s both;
+}
+.hero-title{
+  font-family:var(--font-display);
+  font-size:clamp(72px,7.5vw,120px);
+  font-weight:300;line-height:0.88;
+  margin-bottom:48px;
+  animation:fadeUp 0.9s var(--ease-out) 0.35s both;
+}
+.hero-title em{font-style:italic;color:var(--rose)}
+.hero-desc{
+  font-size:15px;font-weight:300;color:var(--muted);
+  max-width:400px;line-height:1.75;margin-bottom:52px;
+  animation:fadeUp 0.9s var(--ease-out) 0.5s both;
+}
+.hero-actions{
+  display:flex;gap:16px;flex-wrap:wrap;
+  animation:fadeUp 0.9s var(--ease-out) 0.65s both;
+}
+.btn-primary{
+  background:var(--deep);color:var(--cream);
+  padding:16px 36px;font-size:13px;font-weight:500;
+  letter-spacing:0.08em;text-transform:uppercase;
+  transition:background 0.25s,transform 0.15s;display:inline-block;
+}
+.btn-primary:hover{background:var(--rose);transform:translateY(-2px)}
+.btn-outline{
+  background:transparent;color:var(--deep);
+  padding:16px 36px;font-size:13px;font-weight:500;
+  letter-spacing:0.08em;text-transform:uppercase;
+  border:0.5px solid var(--deep);
+  transition:all 0.25s;display:inline-block;
+}
+.btn-outline:hover{background:var(--deep);color:var(--cream);transform:translateY(-2px)}
+
+.hero-right{
+  position:relative;overflow:hidden;
+  background:var(--blush);
+  animation:fadeIn 1.2s var(--ease-out) 0.1s both;
+}
+.hero-right-inner{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;justify-content:center;
+  align-items:center;gap:0;padding:80px 48px;
+}
+.hero-visual{
+  width:100%;max-width:380px;
+  aspect-ratio:3/4;
+  background:var(--blush2);
+  position:relative;overflow:hidden;
+}
+.hero-visual::before{
+  content:'LUMINARY';
+  font-family:var(--font-display);font-size:100px;font-weight:300;
+  color:rgba(196,134,122,0.15);
+  position:absolute;bottom:-20px;right:-20px;
+  line-height:1;writing-mode:vertical-rl;text-orientation:mixed;
+  letter-spacing:0.05em;
+}
+.hero-visual-content{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  justify-content:flex-end;padding:32px;
+}
+.hero-visual-label{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--rose);margin-bottom:8px;
+}
+.hero-visual-stat{
+  font-family:var(--font-display);font-size:56px;font-weight:300;
+  color:var(--deep);line-height:1;
+}
+.hero-stats-row{
+  width:100%;max-width:380px;
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  border-top:0.5px solid var(--border);
+  margin-top:0;
+}
+.hero-stat{padding:20px 16px;border-right:0.5px solid var(--border)}
+.hero-stat:last-child{border-right:none}
+.hero-stat .n{font-family:var(--font-display);font-size:28px;font-weight:300;color:var(--deep)}
+.hero-stat .l{font-family:var(--font-mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+
+/* ── MARQUEE ────────────────────────────────────────────────── */
+.marquee-wrap{
+  overflow:hidden;background:var(--deep);
+  padding:18px 0;border-top:0.5px solid rgba(255,255,255,0.05);
+}
+.marquee-track{
+  display:flex;gap:0;
+  animation:marquee 30s linear infinite;
+  width:max-content;
+}
+.marquee-item{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:0.12em;
+  text-transform:uppercase;color:rgba(250,247,242,0.4);
+  padding:0 40px;white-space:nowrap;
+}
+.marquee-item span{color:var(--rose);margin:0 16px}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── ABOUT STRIP ────────────────────────────────────────────── */
+.about-strip{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:100vh;
+}
+.about-left{
+  background:var(--cream);
+  padding:120px 56px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.about-right{
+  background:var(--blush);position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:80px 56px;
+}
+.about-right-bg{
+  position:absolute;top:-60px;right:-60px;
+  font-family:var(--font-display);font-size:280px;font-weight:300;
+  color:rgba(196,134,122,0.08);line-height:1;
+  pointer-events:none;user-select:none;letter-spacing:-0.05em;
+}
+.values-list{margin-top:48px;display:flex;flex-direction:column;gap:0}
+.value-item{
+  display:flex;align-items:flex-start;gap:24px;
+  padding:24px 0;border-bottom:0.5px solid var(--border);
+}
+.value-item:first-child{border-top:0.5px solid var(--border)}
+.value-num{font-family:var(--font-mono);font-size:10px;color:var(--rose);letter-spacing:0.1em;padding-top:4px;min-width:24px}
+.value-title{font-size:15px;font-weight:500;margin-bottom:6px}
+.value-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ── SECTION SHARED ─────────────────────────────────────────── */
+.section{padding:120px 56px}
+.section-tag{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--rose);margin-bottom:16px;display:block;
+}
+.section-title{
+  font-family:var(--font-display);
+  font-size:clamp(44px,5.5vw,80px);
+  font-weight:300;line-height:0.95;
+  margin-bottom:24px;
+}
+.section-title em{font-style:italic;color:var(--rose)}
+.section-sub{
+  font-size:15px;color:var(--muted);
+  max-width:540px;line-height:1.75;
+  margin-bottom:64px;font-weight:300;
+}
+
+/* ── SERVICES TABS ──────────────────────────────────────────── */
+.tabs{
+  display:flex;border-bottom:0.5px solid var(--border);
+  margin-bottom:56px;gap:0;overflow-x:auto;
+}
+.tab-btn{
+  padding:14px 32px;font-size:12px;font-weight:500;
+  letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);
+  border-bottom:2px solid transparent;transition:all 0.2s;
+  white-space:nowrap;background:none;cursor:pointer;
+}
+.tab-btn.active{color:var(--deep);border-bottom-color:var(--rose)}
+.tab-btn:hover:not(.active){color:var(--deep)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* ── SERVICE GRID ───────────────────────────────────────────── */
+.service-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);
+  border:0.5px solid var(--border);
+}
+.service-card{
+  background:var(--cream);padding:40px 32px;
+  transition:background 0.25s;position:relative;overflow:hidden;
+}
+.service-card::before{
+  content:'';position:absolute;bottom:0;left:0;width:0;height:2px;
+  background:var(--rose);transition:width 0.4s var(--ease);
+}
+.service-card:hover{background:var(--blush)}
+.service-card:hover::before{width:100%}
+.svc-num{font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;color:var(--rose);text-transform:uppercase;margin-bottom:20px}
+.svc-name{font-family:var(--font-display);font-size:30px;font-weight:400;margin-bottom:12px;line-height:1.1}
+.svc-desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:28px}
+.svc-items{border-top:0.5px solid var(--border);padding-top:20px}
+.svc-item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:9px 0;border-bottom:0.5px solid var(--border-light);
+  font-size:12px;
+}
+.svc-item:last-child{border-bottom:none}
+.svc-item-name{color:var(--deep)}
+.svc-item-price{font-family:var(--font-mono);color:var(--rose);font-size:11px;font-weight:700}
+
+/* ── PRICING TIERS ──────────────────────────────────────────── */
+.tier-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:0;border:0.5px solid var(--border);
+  margin-top:56px;
+}
+.tier{padding:48px 36px;border-right:0.5px solid var(--border)}
+.tier:last-child{border-right:none}
+.tier-label{font-family:var(--font-mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--rose);margin-bottom:12px}
+.tier-name{font-family:var(--font-display);font-size:32px;font-weight:300;margin-bottom:8px}
+.tier-desc{font-size:13px;color:var(--muted);margin-bottom:28px;line-height:1.6}
+.tier-features{list-style:none}
+.tier-feature{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:8px 0;border-bottom:0.5px solid var(--border-light);
+  font-size:12px;color:var(--muted);
+}
+.tier-feature::before{content:"→";color:var(--rose);font-size:11px;flex-shrink:0;margin-top:1px}
+.tier-feature:last-child{border-bottom:none}
+
+/* ── BUNDLES ────────────────────────────────────────────────── */
+.bundles-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:24px;
+}
+.bundle{border:0.5px solid var(--border);position:relative;overflow:hidden}
+.bundle.featured{background:var(--deep);border-color:var(--deep)}
+.bundle-badge{
+  position:absolute;top:0;right:0;
+  background:var(--rose);color:var(--white);
+  font-family:var(--font-mono);font-size:9px;letter-spacing:0.1em;
+  text-transform:uppercase;padding:6px 14px;
+}
+.bundle-head{padding:36px 32px 24px}
+.bundle-tag{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--rose);border:0.5px solid var(--rose);
+  padding:4px 12px;display:inline-block;margin-bottom:18px;
+}
+.bundle-name{font-family:var(--font-display);font-size:34px;font-weight:300;line-height:1.05;margin-bottom:6px}
+.bundle-sub{font-size:13px;color:var(--muted);line-height:1.6}
+.featured .bundle-name,.featured .bundle-sub{color:var(--cream)}
+.featured .bundle-sub{color:rgba(250,247,242,0.55)}
+.bundle-body{padding:0 32px 32px}
+.bundle-items{border-top:0.5px solid var(--border);padding-top:20px;margin-bottom:28px}
+.featured .bundle-items{border-color:rgba(255,255,255,0.1)}
+.bundle-item{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:7px 0;font-size:13px;
+  border-bottom:0.5px solid var(--border-light);
+}
+.featured .bundle-item{border-color:rgba(255,255,255,0.06);color:rgba(250,247,242,0.75)}
+.bundle-item::before{content:"→";color:var(--rose);font-size:11px;flex-shrink:0;margin-top:2px}
+.bundle-item:last-child{border-bottom:none}
+.bundle-price{font-family:var(--font-display);font-size:48px;font-weight:300;color:var(--deep);margin-bottom:4px}
+.featured .bundle-price{color:var(--gold)}
+.bundle-price-note{font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-bottom:20px;letter-spacing:0.05em}
+.featured .bundle-price-note{color:rgba(250,247,242,0.35)}
+.btn-bundle{
+  width:100%;padding:14px;background:var(--rose);color:var(--white);
+  font-family:var(--font-body);font-size:13px;font-weight:500;
+  letter-spacing:0.08em;text-transform:uppercase;
+  transition:background 0.2s;cursor:pointer;border:none;
+}
+.btn-bundle:hover{background:var(--rose-dark)}
+.btn-bundle-outline{
+  width:100%;padding:14px;background:transparent;color:var(--cream);
+  font-family:var(--font-body);font-size:13px;font-weight:500;
+  letter-spacing:0.08em;text-transform:uppercase;border:0.5px solid var(--cream);
+  transition:all 0.2s;cursor:pointer;
+}
+.btn-bundle-outline:hover{background:var(--rose);border-color:var(--rose)}
+
+/* ── PROCESS ────────────────────────────────────────────────── */
+.process-section{background:var(--deep);padding:120px 56px;color:var(--cream)}
+.process-steps{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:0;border-top:0.5px solid rgba(255,255,255,0.08);
+  margin-top:64px;
+}
+.process-step{padding:40px 28px;border-right:0.5px solid rgba(255,255,255,0.08)}
+.process-step:last-child{border-right:none}
+.step-num{font-family:var(--font-mono);font-size:10px;color:var(--rose);letter-spacing:0.1em;margin-bottom:24px}
+.step-title{font-family:var(--font-display);font-size:22px;font-weight:300;color:var(--cream);margin-bottom:12px}
+.step-desc{font-size:12px;color:rgba(250,247,242,0.45);line-height:1.7}
+
+/* ── BOOKING FORM ───────────────────────────────────────────── */
+.booking-section{background:var(--blush);padding:120px 56px}
+.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.form{display:flex;flex-direction:column;gap:20px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:8px}
+.form-group label{font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+.form-group input,.form-group select,.form-group textarea{
+  padding:14px 16px;background:var(--white);
+  border:0.5px solid var(--border);
+  font-family:var(--font-body);font-size:14px;color:var(--deep);
+  outline:none;transition:border-color 0.2s;
+  -webkit-appearance:none;appearance:none;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  border-color:var(--rose);
+}
+.form-group textarea{resize:vertical;min-height:120px}
+.form-group select{background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A6E68' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:44px}
+.form-submit{
+  background:var(--deep);color:var(--cream);
+  padding:18px 40px;font-size:13px;font-weight:500;
+  letter-spacing:0.1em;text-transform:uppercase;
+  border:none;cursor:pointer;
+  transition:background 0.25s,transform 0.15s;align-self:flex-start;
+}
+.form-submit:hover{background:var(--rose);transform:translateY(-2px)}
+.form-success{
+  display:none;background:var(--deep);color:var(--cream);
+  padding:40px;text-align:center;
+}
+.form-success .check{font-size:48px;margin-bottom:16px}
+.form-success h3{font-family:var(--font-display);font-size:32px;font-weight:300;margin-bottom:8px}
+.form-success p{font-size:14px;color:rgba(250,247,242,0.6)}
+.booking-info{display:flex;flex-direction:column;gap:0}
+.info-item{padding:24px 0;border-bottom:0.5px solid var(--border)}
+.info-item:first-child{border-top:0.5px solid var(--border)}
+.info-label{font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--rose);margin-bottom:6px}
+.info-val{font-size:14px;color:var(--deep)}
+
+/* ── FAQ ────────────────────────────────────────────────────── */
+.faq-list{display:flex;flex-direction:column;gap:0;max-width:800px}
+.faq-item{border-bottom:0.5px solid var(--border)}
+.faq-item:first-child{border-top:0.5px solid var(--border)}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:24px 0;cursor:pointer;gap:24px;
+}
+.faq-q-text{font-size:16px;font-weight:500;color:var(--deep)}
+.faq-icon{
+  font-size:24px;color:var(--rose);flex-shrink:0;
+  transition:transform 0.3s var(--ease);line-height:1;
+}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{
+  max-height:0;overflow:hidden;
+  transition:max-height 0.4s var(--ease);
+}
+.faq-a-inner{padding:0 0 24px;font-size:14px;color:var(--muted);line-height:1.75}
+
+/* ── FOOTER CTA ─────────────────────────────────────────────── */
+.footer-cta{
+  background:var(--rose);padding:120px 56px;text-align:center;
+}
+.footer-cta .section-title{color:var(--white)}
+.footer-cta .section-sub{color:rgba(255,255,255,0.75);text-align:center;margin:0 auto 56px}
+.footer-cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-white{
+  background:var(--white);color:var(--rose);
+  padding:18px 44px;font-size:13px;font-weight:500;
+  letter-spacing:0.08em;text-transform:uppercase;
+  transition:all 0.25s;border:0.5px solid var(--white);cursor:pointer;display:inline-block;
+}
+.btn-white:hover{background:var(--deep);color:var(--cream);border-color:var(--deep)}
+.btn-white-outline{
+  background:transparent;color:var(--white);
+  padding:18px 44px;font-size:13px;font-weight:500;
+  letter-spacing:0.08em;text-transform:uppercase;
+  border:0.5px solid var(--white);
+  transition:all 0.25s;cursor:pointer;display:inline-block;
+}
+.btn-white-outline:hover{background:var(--white);color:var(--rose)}
+
+/* ── FOOTER ─────────────────────────────────────────────────── */
+footer{
+  background:var(--deep);padding:64px 56px 40px;
+}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:48px;padding-bottom:48px;border-bottom:0.5px solid rgba(255,255,255,0.08);
+  margin-bottom:32px;
+}
+.footer-brand .nav-logo{color:var(--cream);margin-bottom:16px;font-size:24px}
+.footer-desc{font-size:13px;color:rgba(250,247,242,0.4);line-height:1.7;max-width:280px;margin-bottom:24px}
+.footer-socials{display:flex;gap:12px}
+.social-link{
+  width:36px;height:36px;border:0.5px solid rgba(255,255,255,0.15);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(250,247,242,0.5);font-size:12px;
+  transition:all 0.2s;
+}
+.social-link:hover{border-color:var(--rose);color:var(--rose)}
+.footer-col h4{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:0.12em;
+  text-transform:uppercase;color:rgba(250,247,242,0.3);margin-bottom:20px;
+}
+.footer-col ul{display:flex;flex-direction:column;gap:10px}
+.footer-col li a{
+  font-size:13px;color:rgba(250,247,242,0.5);
+  transition:color 0.2s;
+}
+.footer-col li a:hover{color:var(--rose)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-copy{font-family:var(--font-mono);font-size:10px;color:rgba(250,247,242,0.25);letter-spacing:0.08em;text-transform:uppercase}
+
+/* ── ANIMATIONS ─────────────────────────────────────────────── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.7s var(--ease-out),transform 0.7s var(--ease-out)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── PRICING PAGE ───────────────────────────────────────────── */
+.pricing-hero{
+  background:var(--deep);padding:calc(var(--nav-h) + 100px) 56px 100px;
+  color:var(--cream);text-align:center;
+}
+.pricing-hero .section-title{color:var(--cream)}
+.pricing-hero .section-sub{color:rgba(250,247,242,0.5);margin:0 auto 0;text-align:center}
+.pricing-category{padding:80px 56px;border-bottom:0.5px solid var(--border)}
+.pricing-category:last-of-type{border-bottom:none}
+.price-table{width:100%;border-collapse:collapse;margin-top:32px}
+.price-table th{
+  text-align:left;padding:14px 20px;
+  font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--white);background:var(--deep);
+}
+.price-table th:not(:first-child){text-align:center}
+.price-table td{
+  padding:14px 20px;border-bottom:0.5px solid var(--border-light);
+  font-size:13px;color:var(--deep);
+}
+.price-table td:not(:first-child){text-align:center;font-family:var(--font-mono);color:var(--rose);font-size:12px;font-weight:700}
+.price-table tr:nth-child(even) td{background:var(--blush)}
+.price-table tr:hover td{background:var(--blush2)}
+
+/* ── ABOUT PAGE ─────────────────────────────────────────────── */
+.about-hero{
+  padding:calc(var(--nav-h) + 100px) 56px 80px;
+  background:var(--blush);
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;
+}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+.team-card{
+  background:var(--blush);padding:0;overflow:hidden;
+  border:0.5px solid var(--border);
+}
+.team-photo{
+  aspect-ratio:3/4;background:var(--blush2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:72px;font-weight:300;
+  color:rgba(196,134,122,0.3);
+}
+.team-info{padding:20px}
+.team-name{font-family:var(--font-display);font-size:22px;font-weight:400;margin-bottom:4px}
+.team-role{font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--rose)}
+
+/* ── TOAST ──────────────────────────────────────────────────── */
+.toast{
+  position:fixed;bottom:32px;right:32px;z-index:2000;
+  background:var(--deep);color:var(--cream);
+  padding:16px 24px;font-size:14px;
+  transform:translateY(80px);opacity:0;
+  transition:all 0.4s var(--ease-out);
+  pointer-events:none;
+}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ── RESPONSIVE ─────────────────────────────────────────────── */
+@media(max-width:1100px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .about-strip{grid-template-columns:1fr}
+  .about-right{padding:80px 56px 80px;min-height:400px}
+  .service-grid{grid-template-columns:1fr 1fr}
+  .tier-grid{grid-template-columns:1fr}
+  .tier{border-right:none;border-bottom:0.5px solid var(--border)}
+  .process-steps{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .booking-grid{grid-template-columns:1fr}
+  .bundles-grid{grid-template-columns:1fr}
+  .about-hero{grid-template-columns:1fr;gap:48px}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .pricing-hero{padding:calc(var(--nav-h)+60px) 32px 60px}
+}
+@media(max-width:768px){
+  nav{padding:0 24px}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .hero-left{padding:calc(var(--nav-h)+48px) 24px 64px}
+  .section,.pricing-category{padding:80px 24px}
+  .about-left,.about-right,.process-section,.booking-section,.footer-cta{padding:80px 24px}
+  footer{padding:48px 24px 32px}
+  .footer-top{grid-template-columns:1fr;gap:32px}
+  .service-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:1fr}
+  .process-step{border-right:none;border-bottom:0.5px solid rgba(255,255,255,0.08)}
+  .team-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo" onclick="showPage('home')" style="cursor:pointer">LUMINARY<span class="dot">.</span></div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('services')">Services</a></li>
+    <li><a href="#" onclick="showPage('pricing')">Pricing</a></li>
+    <li><a href="#" onclick="showPage('about')">About</a></li>
+    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showPage('contact')">Book a Call</button>
+  <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="close-btn" onclick="toggleMobileNav()">×</button>
+  <a href="#" onclick="navTo('home')">Home</a>
+  <a href="#" onclick="navTo('services')">Services</a>
+  <a href="#" onclick="navTo('pricing')">Pricing</a>
+  <a href="#" onclick="navTo('about')">About</a>
+  <a href="#" onclick="navTo('contact')">Contact</a>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- HOME PAGE -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Creative Marketing Agency · Est. 2024</div>
+      <h1 class="hero-title">
+        Build<br>Your <em>Brand.</em><br>Own Your<br>Moment.
+      </h1>
+      <p class="hero-desc">A Gen Z–powered creative agency blending content creation, branding, web design, and social strategy — for brands that move culture.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('services')">Explore Services</button>
+        <button class="btn-outline" onclick="showPage('contact')">Book a Call</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-right-inner">
+        <div class="hero-visual">
+          <div class="hero-visual-content">
+            <div class="hero-visual-label">Brands Elevated</div>
+            <div class="hero-visual-stat">500+</div>
+          </div>
+        </div>
+        <div class="hero-stats-row">
+          <div class="hero-stat"><div class="n">3M+</div><div class="l">Views</div></div>
+          <div class="hero-stat"><div class="n">98%</div><div class="l">Retention</div></div>
+          <div class="hero-stat"><div class="n">4yr</div><div class="l">Experience</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track" id="marqueeTrack">
+      <span class="marquee-item">Content Creation <span>✦</span></span>
+      <span class="marquee-item">Brand Identity <span>✦</span></span>
+      <span class="marquee-item">Web Design <span>✦</span></span>
+      <span class="marquee-item">UGC Videos <span>✦</span></span>
+      <span class="marquee-item">Social Strategy <span>✦</span></span>
+      <span class="marquee-item">Flyers & Graphics <span>✦</span></span>
+      <span class="marquee-item">Media Kits <span>✦</span></span>
+      <span class="marquee-item">Booking Sites <span>✦</span></span>
+      <span class="marquee-item">Creator Management <span>✦</span></span>
+      <span class="marquee-item">Content Creation <span>✦</span></span>
+      <span class="marquee-item">Brand Identity <span>✦</span></span>
+      <span class="marquee-item">Web Design <span>✦</span></span>
+      <span class="marquee-item">UGC Videos <span>✦</span></span>
+      <span class="marquee-item">Social Strategy <span>✦</span></span>
+      <span class="marquee-item">Flyers & Graphics <span>✦</span></span>
+      <span class="marquee-item">Media Kits <span>✦</span></span>
+      <span class="marquee-item">Booking Sites <span>✦</span></span>
+      <span class="marquee-item">Creator Management <span>✦</span></span>
+    </div>
+  </div>
+
+  <!-- ABOUT STRIP -->
+  <div class="about-strip">
+    <div class="about-left reveal">
+      <span class="section-tag">Who We Are</span>
+      <h2 class="section-title">We Build<br><em>Brands</em><br>That Last.</h2>
+      <p class="section-sub" style="margin-bottom:0">We're a Nashville-based creative agency working with beauty professionals, boutique owners, personal brands, and emerging creators who want to look premium, grow online, and build something real.</p>
+      <div class="values-list">
+        <div class="value-item">
+          <span class="value-num">01</span>
+          <div>
+            <div class="value-title">Social-First Design</div>
+            <div class="value-desc">Every decision starts mobile. If it doesn't look stunning on a phone, it doesn't ship.</div>
+          </div>
+        </div>
+        <div class="value-item">
+          <span class="value-num">02</span>
+          <div>
+            <div class="value-title">Luxury Meets Accessibility</div>
+            <div class="value-desc">Premium aesthetics shouldn't require premium budgets. We make every client look expensive.</div>
+          </div>
+        </div>
+        <div class="value-item">
+          <span class="value-num">03</span>
+          <div>
+            <div class="value-title">Built to Scale</div>
+            <div class="value-desc">Every system we build can grow with you — from side hustle to full empire.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="about-right-bg">L</div>
+      <div style="position:relative;z-index:1">
+        <div class="section-tag">Our Promise</div>
+        <h3 class="section-title" style="font-size:clamp(36px,4vw,60px)">Culturally<br><em>Fluent</em><br>Always.</h3>
+        <p style="font-size:14px;color:var(--muted);line-height:1.75;max-width:380px">We know the trends before they trend. Our team lives on the same apps as your audience — and we know exactly what makes them stop, watch, and buy.</p>
+        <button onclick="showPage('about')" class="btn-outline" style="margin-top:36px">Meet the Team</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES PREVIEW -->
+  <section class="section reveal">
+    <span class="section-tag">What We Do</span>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-bottom:64px">
+      <h2 class="section-title" style="margin-bottom:0">Full-Service<br><em>Creative Suite</em></h2>
+      <button onclick="showPage('services')" class="btn-outline">All Services →</button>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="svc-num">01 · Content</div>
+        <div class="svc-name">UGC &<br>Video Creation</div>
+        <div class="svc-desc">Scroll-stopping TikToks, Reels, and UGC videos that convert — shot, edited, and ready to post.</div>
+        <div class="svc-items">
+          <div class="svc-item"><span class="svc-item-name">1 TikTok / Reel</span><span class="svc-item-price">$75–$250</span></div>
+          <div class="svc-item"><span class="svc-item-name">5-Video Package</span><span class="svc-item-price">$500–$1,200</span></div>
+          <div class="svc-item"><span class="svc-item-name">Monthly Retainer</span><span class="svc-item-price">$750–$5,000+</span></div>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="svc-num">02 · Branding</div>
+        <div class="svc-name">Brand Identity<br>& Design</div>
+        <div class="svc-desc">Logos, flyers, media kits, social graphics — every asset built to make your brand impossible to ignore.</div>
+        <div class="svc-items">
+          <div class="svc-item"><span class="svc-item-name">Logo Design</span><span class="svc-item-price">$100–$350</span></div>
+          <div class="svc-item"><span class="svc-item-name">Full Branding Kit</span><span class="svc-item-price">$500–$2,000+</span></div>
+          <div class="svc-item"><span class="svc-item-name">Luxury Flyer</span><span class="svc-item-price">$100–$250</span></div>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="svc-num">03 · Web</div>
+        <div class="svc-name">Website<br>Design</div>
+        <div class="svc-desc">Booking-ready sites, link-in-bios, and full brand websites — built mobile-first, always beautiful.</div>
+        <div class="svc-items">
+          <div class="svc-item"><span class="svc-item-name">Link-in-Bio Page</span><span class="svc-item-price">$75–$150</span></div>
+          <div class="svc-item"><span class="svc-item-name">Booking Site</span><span class="svc-item-price">$150–$350</span></div>
+          <div class="svc-item"><span class="svc-item-name">Premium Website</span><span class="svc-item-price">$800–$2,500+</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUNDLES PREVIEW -->
+  <section class="section reveal" style="background:var(--blush);padding-top:100px">
+    <span class="section-tag">Bundle Packages</span>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-bottom:64px">
+      <h2 class="section-title" style="margin-bottom:0">Everything You<br>Need. <em>One Price.</em></h2>
+      <button onclick="showPage('pricing')" class="btn-outline">View All Packages →</button>
+    </div>
+    <div class="bundles-grid">
+      <div class="bundle">
+        <div class="bundle-head">
+          <div class="bundle-tag">Beauty Biz</div>
+          <div class="bundle-name">Beauty Business<br>Launch Kit</div>
+          <div class="bundle-sub">For salons, lash techs, nail artists, and estheticians.</div>
+        </div>
+        <div class="bundle-body">
+          <ul class="bundle-items">
+            <li class="bundle-item">Logo + brand color palette</li>
+            <li class="bundle-item">GlossGenius / StyleSeat booking site</li>
+            <li class="bundle-item">3 promotional flyers</li>
+            <li class="bundle-item">2 UGC promo videos</li>
+            <li class="bundle-item">Social media graphics pack</li>
+          </ul>
+          <div class="bundle-price">$1,200</div>
+          <div class="bundle-price-note">Starting from</div>
+          <button class="btn-bundle" onclick="showPage('contact')">Book This Package</button>
+        </div>
+      </div>
+      <div class="bundle featured">
+        <div class="bundle-badge">Most Popular</div>
+        <div class="bundle-head">
+          <div class="bundle-tag">Creator</div>
+          <div class="bundle-name">Creator Brand<br>Starter Kit</div>
+          <div class="bundle-sub">For emerging creators ready to land brand deals.</div>
+        </div>
+        <div class="bundle-body">
+          <ul class="bundle-items">
+            <li class="bundle-item">Personal brand logo + typography</li>
+            <li class="bundle-item">Link-in-bio page setup</li>
+            <li class="bundle-item">Media kit design</li>
+            <li class="bundle-item">5 UGC / content videos</li>
+            <li class="bundle-item">1-hour brand strategy session</li>
+          </ul>
+          <div class="bundle-price">$1,800</div>
+          <div class="bundle-price-note">Starting from · Payment plans available</div>
+          <button class="btn-bundle-outline" onclick="showPage('contact')">Book This Package</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <div class="process-section reveal">
+    <span class="section-tag" style="color:var(--rose)">How It Works</span>
+    <h2 class="section-title" style="color:var(--cream)">Seamless From<br><em>First Click</em><br>to Delivery.</h2>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">Step 01</div>
+        <div class="step-title">Browse & Book</div>
+        <div class="step-desc">Choose your service or package. Submit an inquiry and select your timeline.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">Step 02</div>
+        <div class="step-title">Intake & Deposit</div>
+        <div class="step-desc">Complete your intake form, upload inspo, and pay your 50% deposit to lock your start date.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">Step 03</div>
+        <div class="step-title">Shoot / Create</div>
+        <div class="step-desc">We schedule your shoot or design session. Remote clients coordinate via shared Drive and video call.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">Step 04</div>
+        <div class="step-title">Review & Revise</div>
+        <div class="step-desc">Receive deliverables in your private client portal. Two rounds of revisions included.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">Step 05</div>
+        <div class="step-title">Final Delivery</div>
+        <div class="step-desc">Final payment processed. All files delivered via Google Drive. You own everything.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <section class="section reveal">
+    <span class="section-tag">Common Questions</span>
+    <h2 class="section-title">FAQ</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">How long does a project take?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Timelines vary by service. Single flyers and graphics are typically delivered within 3–5 business days. Websites take 1–4 weeks depending on complexity. Video content is usually delivered within 7–14 days. Rush delivery is available for an additional fee.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Do you work with clients outside Nashville?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Yes! The majority of our clients are remote. Branding, web design, and graphic work are 100% remote-friendly. For video content, we work with local Nashville clients in-person and provide detailed shot lists and direction for remote clients to film themselves or with a local videographer.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">What's your payment policy?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">We require a 50% non-refundable deposit to begin any project, with the remaining balance due before final file delivery. We accept Venmo, CashApp, Zelle, PayPal, and credit card via invoice. Payment plans are available for bundle packages — ask us about options.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">How many revisions are included?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">All packages include 2 rounds of revisions. Additional revision rounds are available at $25–$75 per round depending on the service type. We encourage thorough feedback during each round to make the most of your included revisions.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Who owns the final files?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">You do. Upon receipt of final payment, all deliverables and associated rights transfer to you. Luminary retains the right to display completed work in our portfolio unless you opt out in writing at the time of project completion.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-text">Can I add services to a bundle?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Absolutely. All bundles can be customized and expanded with add-on services. When you book, you'll have the opportunity to discuss your specific needs and we'll build a custom quote that fits exactly what you're looking for.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER CTA -->
+  <div class="footer-cta">
+    <span class="section-tag" style="color:rgba(255,255,255,0.6);display:block;margin:0 auto 16px;text-align:center">Ready to Start?</span>
+    <h2 class="section-title" style="font-size:clamp(52px,7vw,100px);margin:0 auto 24px">Let's Build<br>Something<br><em>Beautiful.</em></h2>
+    <p class="section-sub">Book a free 30-minute discovery call and let's talk about what Luminary can build for your brand.</p>
+    <div class="footer-cta-btns">
+      <button class="btn-white" onclick="showPage('contact')">Book Your Free Call</button>
+      <button class="btn-white-outline" onclick="showPage('pricing')">View Pricing</button>
+    </div>
+  </div>
+
+</div><!-- /home -->
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SERVICES PAGE -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="page" id="page-services">
+  <div style="padding:calc(var(--nav-h)+80px) 56px 80px;background:var(--blush)">
+    <span class="section-tag">What We Offer</span>
+    <h1 class="section-title">Full-Service<br><em>Creative Suite</em></h1>
+    <p class="section-sub" style="margin-bottom:0">From a single flyer to a full brand ecosystem — everything a modern business needs to look premium and grow online.</p>
+  </div>
+
+  <section class="section">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('content',this)">Content Creation</button>
+      <button class="tab-btn" onclick="switchTab('branding',this)">Branding & Design</button>
+      <button class="tab-btn" onclick="switchTab('web',this)">Web Design</button>
+    </div>
+
+    <!-- CONTENT TAB -->
+    <div class="tab-panel active" id="tab-content">
+      <div class="service-grid">
+        <div class="service-card">
+          <div class="svc-num">01 · Video</div>
+          <div class="svc-name">UGC &<br>Reels</div>
+          <div class="svc-desc">Scroll-stopping TikTok, Instagram Reels, and UGC videos that convert — shot, edited, and delivered ready to post.</div>
+          <div class="svc-items">
+            <div class="svc-item"><span class="svc-item-name">1 TikTok / Reel</span><span class="svc-item-price">$75–$250</span></div>
+            <div class="svc-item"><span class="svc-item-name">3-Video Package</span><span class="svc-item-price">$250–$600</span></div>
+            <div class="svc-item"><span class="svc-item-name">5-Video Package</span><span class="svc-item-price">$500–$1,200</span></div>
+            <div class="svc-item"><span class="svc-item-name">Monthly Retainer</span><span class="svc-item-price">$750–$5,000+</span></div>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="svc-num">02 · Photo</div>
+          <div class="svc-name">Product Photography</div>
+          <div class="svc-desc">Editorial product imagery and lifestyle photography for websites, ads, and social media.</div>
+          <div class="svc-items">
+            <div class="svc-item"><span class="svc-item-name">Mini Shoot (5–10 images)</span><span class="svc-item-price">$100–$400</span></div>
+            <div class="svc-item"><span class="svc-item-name">Full Brand Content Day</span><span class="svc-item-price">$500–$3,000+</span></div>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="svc-num">03 · Strategy</div>
+          <div class="svc-name">Social Strategy<br>& Growth</div>
+          <div class="svc-desc">Platform-specific strategy, content calendars, hashtag research, and account growth consulting.</div>
+          <div class="svc-items">
+            <div class="svc-item"><span class="svc-item-name">Strategy Session (1hr)</span><span class="svc-item-price">$75–$200</span></div>
+            <div class="svc-item"><span class="svc-item-name">Monthly Social Mgmt</span><span class="svc-item-price">$500–$3,000+</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tier-grid">
+        <div class="tier" style="background:var(--blush)">
+          <div class="tier-label">Tier 01</div>
+          <div class="tier-name">Beginner Creator</div>
+          <div class="tier-desc">New creators establishing their presence. Affordable entry points with quality deliverables.</div>
+          <ul class="tier-features">
+            <li class="tier-feature">1 video: $75–$150</li>
+            <li class="tier-feature">3-pack: $250–$400</li>
+            <li class="tier-feature">Mini product shoot: $100–$200</li>
+            <li class="tier-feature">Basic edits included</li>
+          </ul>
+        </div>
+        <div class="tier">
+          <div class="tier-label">Tier 02</div>
+          <div class="tier-name">Growing Agency</div>
+          <div class="tier-desc">Established creators with engagement. Positioned for brand deals and consistent work.</div>
+          <ul class="tier-features">
+            <li class="tier-feature">1 video: $150–$250</li>
+            <li class="tier-feature">5-pack: $600–$900</li>
+            <li class="tier-feature">Retainer: $1,500–$3,000/mo</li>
+            <li class="tier-feature">Hook testing + analytics</li>
+          </ul>
+        </div>
+        <div class="tier" style="background:var(--deep);color:var(--cream)">
+          <div class="tier-label" style="color:var(--gold)">Tier 03</div>
+          <div class="tier-name" style="color:var(--cream)">Luxury Brands</div>
+          <div class="tier-desc" style="color:rgba(250,247,242,0.5)">High-end clients and established brands requiring top-tier creative execution.</div>
+          <ul class="tier-features">
+            <li class="tier-feature" style="color:rgba(250,247,242,0.6);border-color:rgba(255,255,255,0.08)">1 video: $250–$500+</li>
+            <li class="tier-feature" style="color:rgba(250,247,242,0.6);border-color:rgba(255,255,255,0.08)">Retainer: $3,000–$5,000+/mo</li>
+            <li class="tier-feature" style="color:rgba(250,247,242,0.6);border-color:rgba(255,255,255,0.08)">Brand content day: $3,000+</li>
+            <li class="tier-feature" style="color:rgba(250,247,242,0.6);border-color:rgba(255,255,255,0.08)">White-glove concierge</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- BRANDING TAB -->
+    <div class="tab-panel" id="tab-branding">
+      <div class="service-grid">
+        <div class="service-card">
+          <div class="svc-num">01 · Identity</div>
+          <div class="svc-name">Logo &<br>Brand Identity</div>
+          <div class="svc-desc">Custom logos, color systems, typography, and brand guidelines that set the tone for everything.</div>
+          <div class="svc-items">
+            <div class="svc-item"><span class="svc-item-name">Basic Logo Design</span><span class="svc-item-price">$100–$350</span></div>
+            <div class="svc-item"><span class="svc-item-name">Full Branding Kit</span><span class="svc-item-price">$500–$2,000+</span></div>
+            <div class="svc-item"><span class="svc-item-name">Canva Branding Kit</span><span class="svc-item-price">$150–$400</span></div>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="svc-num">02 · Print & Digital</div>
+          <div class="svc-name">Flyers &<br>Graphics</div>
+          <div class="svc-desc">Promo flyers, event graphics, social media templates, and digital ads that demand attention.</div>
+          <div class="svc-items">
+            <div class="svc-item"><span class="svc-item-name">Single Promo Flyer</span><span class="svc-item-price">$40–$100</span></div>
+            <div class="svc-item"><span class="svc-item-name">Luxury Flyer Design</span><span class="svc-item-price">$100–$250</span></div>
+            <div class="svc-item"><span class="svc-item-name">Social Graphic Pack</span><span class="svc-item-price">$75–$300</span></div>
+            <div class="svc-item"><span class="svc-item-name">Highlight Covers (set)</span><span class="svc-item-price">$40–$120</span></div>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="svc-num">03 · Press</div>
+          <div class="svc-name">Media Kits &<br>Business Cards</div>
+          <div class="svc-desc">Professional media kits that land brand deals. Business cards people actually keep.</div>
+          <div class="svc-items">
+            <div class="svc-item"><span class="svc-item-name">Media Kit Design</span><span class="svc-item-price">$75–$250</span></div>
+            <div class="svc-item"><span class="svc-item-name">Business Card Design</span><span class="svc-item-price">$50–$150</span></div>
+            <div class="svc-item"><span class="svc-item-name">Digital Ad Set</span><span class="svc-item-price">$75–$250</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEB TAB -->
+    <div class="tab-panel" id="tab-web">
+      <div class="service-grid">
+        <div class="service-card">
+          <div class="svc-num">01 · Quick Pages</div>
+          <div class="svc-name">Link-in-Bio &<br>Landing Pages</div>
+          <div class="svc-desc">Fast, beautiful single-page sites that convert — perfect for creators, pop-up shops, and campaigns.</div>
+          <div class="svc-items">
+            <div class="svc-item"><span class="svc-item-name">Simple Link-in-Bio</span><span class="svc-item-price">$75–$150</span></div>
+            <div class="svc-item"><span class="svc-item-name">Campaign Landing Page</span><span class="svc-item-price">$150–$400</span></div>
+            <div class="svc-item"><span class="svc-item-name">Booking Site Setup</span><span class="svc-item-price">$150–$350</span></div>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="svc-num">02 · Full Sites</div>
+          <div class="svc-name">Business &<br>Portfolio Sites</div>
+          <div class="svc-desc">Multi-page websites for salons, boutiques, personal brands, and service businesses. Built to impress.</div>
+          <div class="svc-items">
+            <div class="svc-item"><span class="svc-item-name">Starter Site (1–3 pages)</span><span class="svc-item-price">$300–$750</span></div>
+            <div class="svc-item"><span class="svc-item-name">Premium Brand Site</span><span class="svc-item-price">$800–$2,500+</span></div>
+            <div class="svc-item"><span class="svc-item-name">Salon / Spa Booking Site</span><span class="svc-item-price">$400–$1,200</span></div>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="svc-num">03 · Ongoing</div>
+          <div class="svc-name">Website<br>Maintenance</div>
+          <div class="svc-desc">Monthly updates, SEO monitoring, content swaps, and technical upkeep so you stay current.</div>
+          <div class="svc-items">
+            <div class="svc-item"><span class="svc-item-name">Basic Maintenance</span><span class="svc-item-price">$50–$100/mo</span></div>
+            <div class="svc-item"><span class="svc-item-name">Growth Maintenance</span><span class="svc-item-price">$100–$200/mo</span></div>
+            <div class="svc-item"><span class="svc-item-name">Premium Maintenance</span><span class="svc-item-price">$200–$300/mo</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-cta">
+    <span class="section-tag" style="color:rgba(255,255,255,0.6);display:block;text-align:center;margin-bottom:16px">Ready?</span>
+    <h2 class="section-title" style="font-size:clamp(44px,6vw,88px);text-align:center;margin-bottom:24px;color:var(--white)">Let's Get<br><em>Started.</em></h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.7);text-align:center;margin:0 auto 48px">Book a free discovery call — no pressure, just a conversation about what you need.</p>
+    <div class="footer-cta-btns"><button class="btn-white" onclick="showPage('contact')">Book Your Free Call</button></div>
+  </div>
+</div><!-- /services -->
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- PRICING PAGE -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="page" id="page-pricing">
+  <div class="pricing-hero">
+    <span class="section-tag" style="color:var(--rose);display:block;text-align:center;margin-bottom:16px">2026 Pricing</span>
+    <h1 class="section-title" style="color:var(--cream);text-align:center;font-size:clamp(56px,7vw,96px)">Transparent.<br><em>Honest.</em><br>Worth It.</h1>
+    <p class="section-sub" style="text-align:center;margin:24px auto 0;font-size:16px">All prices reflect 2026 market rates. Custom quotes available for every project.</p>
+  </div>
+
+  <div class="pricing-category">
+    <span class="section-tag">Category 01</span>
+    <h2 class="section-title" style="font-size:clamp(36px,4vw,56px)">Content Creation</h2>
+    <table class="price-table">
+      <thead><tr><th>Service</th><th>Turnaround</th><th>Starting Price</th></tr></thead>
+      <tbody>
+        <tr><td>1 TikTok / Instagram Reel</td><td>5–7 days</td><td>$75–$250</td></tr>
+        <tr><td>3-Video Package</td><td>7–10 days</td><td>$250–$600</td></tr>
+        <tr><td>5-Video Package</td><td>10–14 days</td><td>$500–$1,200</td></tr>
+        <tr><td>Monthly Content Retainer</td><td>Ongoing</td><td>$750–$5,000+</td></tr>
+        <tr><td>Product Photography Mini Shoot</td><td>5–7 days</td><td>$100–$400</td></tr>
+        <tr><td>Full Brand Content Day</td><td>Same day</td><td>$500–$3,000+</td></tr>
+        <tr><td>Strategy Session (1 hour)</td><td>Scheduled</td><td>$75–$200</td></tr>
+        <tr><td>Monthly Social Media Management</td><td>Ongoing</td><td>$500–$3,000+</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pricing-category" style="background:var(--blush)">
+    <span class="section-tag">Category 02</span>
+    <h2 class="section-title" style="font-size:clamp(36px,4vw,56px)">Branding & Design</h2>
+    <table class="price-table">
+      <thead><tr><th>Service</th><th>Revisions</th><th>Starting Price</th></tr></thead>
+      <tbody>
+        <tr><td>Basic Logo Design</td><td>2 rounds</td><td>$100–$350</td></tr>
+        <tr><td>Full Branding Kit</td><td>3 rounds</td><td>$500–$2,000+</td></tr>
+        <tr><td>Canva Branding Kit (editable templates)</td><td>2 rounds</td><td>$150–$400</td></tr>
+        <tr><td>Single Promotional Flyer</td><td>2 rounds</td><td>$40–$100</td></tr>
+        <tr><td>Luxury Flyer Design</td><td>2 rounds</td><td>$100–$250</td></tr>
+        <tr><td>Social Media Graphic Pack (6 designs)</td><td>2 rounds</td><td>$75–$300</td></tr>
+        <tr><td>Media Kit Design</td><td>2 rounds</td><td>$75–$250</td></tr>
+        <tr><td>Business Card Design</td><td>2 rounds</td><td>$50–$150</td></tr>
+        <tr><td>Instagram Highlight Covers (set of 10)</td><td>1 round</td><td>$40–$120</td></tr>
+        <tr><td>Digital Ad Set (3 sizes)</td><td>2 rounds</td><td>$75–$250</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pricing-category">
+    <span class="section-tag">Category 03</span>
+    <h2 class="section-title" style="font-size:clamp(36px,4vw,56px)">Web Design</h2>
+    <table class="price-table">
+      <thead><tr><th>Website Type</th><th>Platform</th><th>Starting Price</th></tr></thead>
+      <tbody>
+        <tr><td>Simple Link-in-Bio Page</td><td>Linktree / Custom</td><td>$75–$150</td></tr>
+        <tr><td>Campaign Landing Page</td><td>Wix / Squarespace</td><td>$150–$400</td></tr>
+        <tr><td>Booking Site Setup</td><td>GlossGenius / StyleSeat</td><td>$150–$350</td></tr>
+        <tr><td>Starter Business Website (1–3 pages)</td><td>Wix / Squarespace</td><td>$300–$750</td></tr>
+        <tr><td>Portfolio Website</td><td>Squarespace / Custom</td><td>$300–$750</td></tr>
+        <tr><td>Salon / Spa Booking Site</td><td>GlossGenius / Custom</td><td>$400–$1,200</td></tr>
+        <tr><td>Boutique / E-Commerce Site</td><td>Shopify / Wix</td><td>$600–$2,000+</td></tr>
+        <tr><td>Premium Brand Website (5+ pages)</td><td>Custom / Webflow</td><td>$800–$2,500+</td></tr>
+        <tr><td>Monthly Basic Maintenance</td><td>Any</td><td>$50–$100/mo</td></tr>
+        <tr><td>Monthly Premium Maintenance</td><td>Any</td><td>$200–$300/mo</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="section" style="background:var(--blush)">
+    <span class="section-tag">Bundle Packages</span>
+    <h2 class="section-title">Everything<br>You Need. <em>One Price.</em></h2>
+    <p class="section-sub">Curated packages that combine our most in-demand services into discounted bundles — built for specific business types.</p>
+    <div class="bundles-grid">
+      <div class="bundle">
+        <div class="bundle-head">
+          <div class="bundle-tag">Beauty Biz</div>
+          <div class="bundle-name">Beauty Business Launch Kit</div>
+          <div class="bundle-sub">For salons, lash techs, nail artists & estheticians.</div>
+        </div>
+        <div class="bundle-body">
+          <ul class="bundle-items">
+            <li class="bundle-item">Logo + brand color palette</li>
+            <li class="bundle-item">GlossGenius / StyleSeat booking site setup</li>
+            <li class="bundle-item">3 promotional flyers (digital)</li>
+            <li class="bundle-item">Instagram highlight covers (set of 10)</li>
+            <li class="bundle-item">2 UGC promo videos</li>
+            <li class="bundle-item">Social media graphics pack (6 designs)</li>
+          </ul>
+          <div class="bundle-price">$1,200</div>
+          <div class="bundle-price-note">Starting from · Custom quotes available</div>
+          <button class="btn-bundle" onclick="showPage('contact')">Book This Package</button>
+        </div>
+      </div>
+      <div class="bundle featured">
+        <div class="bundle-badge">Most Popular</div>
+        <div class="bundle-head">
+          <div class="bundle-tag">Creator</div>
+          <div class="bundle-name">Creator Brand Starter Kit</div>
+          <div class="bundle-sub">For emerging creators ready to monetize.</div>
+        </div>
+        <div class="bundle-body">
+          <ul class="bundle-items">
+            <li class="bundle-item">Personal brand logo + typography system</li>
+            <li class="bundle-item">Link-in-bio page setup</li>
+            <li class="bundle-item">Media kit design</li>
+            <li class="bundle-item">5 UGC / content videos</li>
+            <li class="bundle-item">Canva branding templates</li>
+            <li class="bundle-item">1-hour brand strategy session</li>
+          </ul>
+          <div class="bundle-price">$1,800</div>
+          <div class="bundle-price-note">Starting from · Payment plans available</div>
+          <button class="btn-bundle-outline" onclick="showPage('contact')">Book This Package</button>
+        </div>
+      </div>
+      <div class="bundle">
+        <div class="bundle-head">
+          <div class="bundle-tag">Glow Up</div>
+          <div class="bundle-name">Social Media Glow-Up Package</div>
+          <div class="bundle-sub">Rebrand your entire social presence.</div>
+        </div>
+        <div class="bundle-body">
+          <ul class="bundle-items">
+            <li class="bundle-item">Full branding kit refresh</li>
+            <li class="bundle-item">10 branded social graphics</li>
+            <li class="bundle-item">3 Reels / TikTok videos</li>
+            <li class="bundle-item">30-day content calendar</li>
+            <li class="bundle-item">Highlight covers + profile setup</li>
+          </ul>
+          <div class="bundle-price">$950</div>
+          <div class="bundle-price-note">Starting from · Add-ons available</div>
+          <button class="btn-bundle" onclick="showPage('contact')">Book This Package</button>
+        </div>
+      </div>
+      <div class="bundle">
+        <div class="bundle-head">
+          <div class="bundle-tag">Booking</div>
+          <div class="bundle-name">Content + Booking Bundle</div>
+          <div class="bundle-sub">Drive traffic that actually converts.</div>
+        </div>
+        <div class="bundle-body">
+          <ul class="bundle-items">
+            <li class="bundle-item">Starter booking website (3 pages)</li>
+            <li class="bundle-item">3 UGC video ads</li>
+            <li class="bundle-item">Social graphics pack (6 designs)</li>
+            <li class="bundle-item">Email booking setup + automation</li>
+          </ul>
+          <div class="bundle-price">$1,400</div>
+          <div class="bundle-price-note">Starting from · Monthly plans available</div>
+          <button class="btn-bundle" onclick="showPage('contact')">Book This Package</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-cta">
+    <h2 class="section-title" style="font-size:clamp(44px,6vw,88px);text-align:center;margin-bottom:24px;color:var(--white)">Ready to<br><em>Invest</em> in<br>Your Brand?</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.7);text-align:center;margin:0 auto 48px">Book a free 30-min discovery call — no commitment, no pressure.</p>
+    <div class="footer-cta-btns"><button class="btn-white" onclick="showPage('contact')">Book a Free Call</button></div>
+  </div>
+</div><!-- /pricing -->
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- ABOUT PAGE -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div>
+      <span class="section-tag">Our Story</span>
+      <h1 class="section-title">We Started<br>as <em>Creators.</em><br>We Built<br>an Agency.</h1>
+    </div>
+    <div>
+      <p style="font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:24px;font-weight:300">Luminary was born in Nashville from a simple frustration: incredible small businesses and creators had no access to the kind of premium creative support that big brands took for granted.</p>
+      <p style="font-size:15px;color:var(--muted);line-height:1.8;font-weight:300">So we built it ourselves. A team of designers, videographers, strategists, and creators who believe that every brand — no matter the budget — deserves to look and feel extraordinary online.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <span class="section-tag">Our Team</span>
+    <h2 class="section-title">The People<br>Behind <em>Luminary</em></h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-photo">✦</div>
+        <div class="team-info">
+          <div class="team-name">Creative Director</div>
+          <div class="team-role">Brand Strategy · Identity Design</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo">◆</div>
+        <div class="team-info">
+          <div class="team-name">Head of Content</div>
+          <div class="team-role">Video Production · UGC · Reels</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo">○</div>
+        <div class="team-info">
+          <div class="team-name">Web Designer</div>
+          <div class="team-role">UI Design · Booking Sites · Webflow</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--blush)">
+    <span class="section-tag">Our Values</span>
+    <h2 class="section-title">What We<br>Believe In</h2>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);margin-top:48px">
+      <div style="background:var(--cream);padding:40px 36px">
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--rose);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px">01</div>
+        <div style="font-family:var(--font-display);font-size:28px;font-weight:400;margin-bottom:12px">Social-First Design</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.7">Every decision starts mobile. If it doesn't look stunning on a phone screen, it doesn't ship.</div>
+      </div>
+      <div style="background:var(--cream);padding:40px 36px">
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--rose);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px">02</div>
+        <div style="font-family:var(--font-display);font-size:28px;font-weight:400;margin-bottom:12px">Luxury for Everyone</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.7">Premium aesthetics shouldn't require premium budgets. We make every client look expensive.</div>
+      </div>
+      <div style="background:var(--cream);padding:40px 36px">
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--rose);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px">03</div>
+        <div style="font-family:var(--font-display);font-size:28px;font-weight:400;margin-bottom:12px">Culturally Fluent</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.7">We live on the same apps as your audience. We know what makes them stop, watch, and buy.</div>
+      </div>
+      <div style="background:var(--deep);padding:40px 36px">
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--rose);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px">04</div>
+        <div style="font-family:var(--font-display);font-size:28px;font-weight:400;margin-bottom:12px;color:var(--cream)">Built to Scale</div>
+        <div style="font-size:13px;color:rgba(250,247,242,0.5);line-height:1.7">Every system, template, and workflow we build can grow with you — from side hustle to empire.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-cta">
+    <h2 class="section-title" style="font-size:clamp(44px,6vw,88px);text-align:center;margin-bottom:24px;color:var(--white)">Work With<br><em>Us.</em></h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.7);text-align:center;margin:0 auto 48px">Let's build something extraordinary together.</p>
+    <div class="footer-cta-btns"><button class="btn-white" onclick="showPage('contact')">Get In Touch</button></div>
+  </div>
+</div><!-- /about -->
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- CONTACT PAGE -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div style="padding:calc(var(--nav-h)+80px) 56px 80px;background:var(--deep);color:var(--cream)">
+    <span class="section-tag" style="color:var(--rose)">Let's Talk</span>
+    <h1 class="section-title" style="color:var(--cream)">Book a Free<br><em>Discovery Call</em></h1>
+    <p style="font-size:15px;color:rgba(250,247,242,0.5);max-width:480px;line-height:1.75;font-weight:300">Fill out the form below and we'll reach out within 24 hours to schedule your free 30-minute call. No commitment, no pressure — just a conversation about your brand.</p>
+  </div>
+
+  <section class="booking-section">
+    <div class="booking-grid">
+      <div>
+        <span class="section-tag">Inquiry Form</span>
+        <h2 class="section-title" style="font-size:clamp(36px,4vw,56px)">Tell Us About<br>Your <em>Project</em></h2>
+        <div class="form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" placeholder="Your first name">
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" placeholder="Your last name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label for="insta">Instagram Handle</label>
+            <input type="text" id="insta" placeholder="@yourbusiness">
+          </div>
+          <div class="form-group">
+            <label for="service">Service Interested In</label>
+            <select id="service">
+              <option value="" disabled selected>Select a service or package</option>
+              <option>Content Creation (UGC / Videos)</option>
+              <option>Brand Identity & Logo Design</option>
+              <option>Flyers & Graphic Design</option>
+              <option>Website Design</option>
+              <option>Beauty Business Launch Kit — $1,200+</option>
+              <option>Creator Brand Starter Kit — $1,800+</option>
+              <option>Social Media Glow-Up Package — $950+</option>
+              <option>Content + Booking Bundle — $1,400+</option>
+              <option>Monthly Retainer / Ongoing Services</option>
+              <option>Not sure — I need help deciding</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="budget">Budget Range</label>
+            <select id="budget">
+              <option value="" disabled selected>Select your budget</option>
+              <option>Under $500</option>
+              <option>$500–$1,000</option>
+              <option>$1,000–$2,000</option>
+              <option>$2,000–$5,000</option>
+              <option>$5,000+</option>
+              <option>Monthly retainer (let's discuss)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Tell Us About Your Brand</label>
+            <textarea id="message" placeholder="What does your business do? What are your goals? What's your biggest challenge right now?"></textarea>
+          </div>
+          <button class="form-submit" onclick="submitForm()">Send Inquiry →</button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="check">✦</div>
+          <h3>Inquiry Received!</h3>
+          <p>We'll be in touch within 24 hours to schedule your free discovery call. Check your email for a confirmation.</p>
+        </div>
+      </div>
+      <div>
+        <span class="section-tag">Contact Info</span>
+        <h2 class="section-title" style="font-size:clamp(36px,4vw,56px)">Other Ways<br>to <em>Reach Us</em></h2>
+        <div class="booking-info">
+          <div class="info-item">
+            <div class="info-label">Email</div>
+            <div class="info-val">kcharnae1@gmail.com</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Instagram</div>
+            <div class="info-val">@luminaryagency</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">TikTok</div>
+            <div class="info-val">@luminaryagency</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Based In</div>
+            <div class="info-val">Nashville, TN · Serving clients nationwide</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Response Time</div>
+            <div class="info-val">Within 24 hours on weekdays</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Discovery Call</div>
+            <div class="info-val">Free · 30 minutes · No commitment</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Payment Methods</div>
+            <div class="info-val">Venmo · CashApp · Zelle · PayPal · Credit Card</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /contact -->
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SHARED FOOTER -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo">LUMINARY<span class="dot">.</span></div>
+      <p class="footer-desc">A Gen Z-powered creative marketing agency blending content, branding, web design, and strategy for brands that move culture.</p>
+      <div class="footer-socials">
+        <a class="social-link" href="#" aria-label="Instagram">IG</a>
+        <a class="social-link" href="#" aria-label="TikTok">TK</a>
+        <a class="social-link" href="#" aria-label="Pinterest">PT</a>
+        <a class="social-link" href="#" aria-label="LinkedIn">LI</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('services')">Content Creation</a></li>
+        <li><a href="#" onclick="showPage('services')">Brand Identity</a></li>
+        <li><a href="#" onclick="showPage('services')">Web Design</a></li>
+        <li><a href="#" onclick="showPage('services')">Flyers & Graphics</a></li>
+        <li><a href="#" onclick="showPage('services')">Media Kits</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Packages</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('pricing')">Beauty Launch Kit</a></li>
+        <li><a href="#" onclick="showPage('pricing')">Creator Starter Kit</a></li>
+        <li><a href="#" onclick="showPage('pricing')">Glow-Up Package</a></li>
+        <li><a href="#" onclick="showPage('pricing')">Content + Booking</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('about')">About Us</a></li>
+        <li><a href="#" onclick="showPage('pricing')">Pricing</a></li>
+        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+        <li><a href="#" onclick="showPage('contact')">Book a Call</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Luminary Agency · Nashville, TN · All Rights Reserved</span>
+    <span class="footer-copy">luminaryagency.co</span>
+  </div>
+</footer>
+
+<script>
+// ── CURSOR ──────────────────────────────────────────────────
+const cursor=document.getElementById('cursor');
+const ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx+'px';cursor.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+// ── NAV SCROLL ──────────────────────────────────────────────
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);
+});
+
+// ── PAGE ROUTING ────────────────────────────────────────────
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  // Re-observe reveals
+  setTimeout(()=>{
+    document.querySelectorAll('.reveal').forEach(el=>{
+      if(!el.classList.contains('visible')){
+        observer.observe(el);
+      }
+    });
+  },100);
+}
+
+// ── MOBILE NAV ──────────────────────────────────────────────
+function toggleMobileNav(){
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+function navTo(page){
+  toggleMobileNav();
+  setTimeout(()=>showPage(page),300);
+}
+
+// ── TABS ────────────────────────────────────────────────────
+function switchTab(name,btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── FAQ ─────────────────────────────────────────────────────
+function toggleFaq(qEl){
+  const item=qEl.parentElement;
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>{
+    i.classList.remove('open');
+    i.querySelector('.faq-a').style.maxHeight='0';
+  });
+  if(!isOpen){
+    item.classList.add('open');
+    const a=item.querySelector('.faq-a');
+    a.style.maxHeight=a.scrollHeight+'px';
+  }
+}
+
+// ── FORM ─────────────────────────────────────────────────────
+async function submitForm(){
+  const submitBtn=document.querySelector('.form-submit');
+  const payload={
+    firstName:document.getElementById('fname').value.trim(),
+    lastName:document.getElementById('lname').value.trim(),
+    email:document.getElementById('email').value.trim(),
+    instagram:document.getElementById('insta').value.trim(),
+    service:document.getElementById('service').value,
+    budget:document.getElementById('budget').value,
+    message:document.getElementById('message').value.trim()
+  };
+
+  if(!payload.firstName||!payload.email||!payload.service){
+    showToast('Please fill in your first name, email, and service.');
+    return;
+  }
+
+  try{
+    submitBtn.disabled=true;
+    submitBtn.textContent='Sending...';
+
+    const response=await fetch('/api/booking',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload)
+    });
+
+    const result=await response.json();
+    if(!response.ok){
+      throw new Error(result.error||'Something went wrong.');
+    }
+
+    document.getElementById('contactForm').style.display='none';
+    document.getElementById('formSuccess').style.display='block';
+    showToast('Inquiry sent! We\'ll be in touch within 24 hours. ✦');
+  }catch(error){
+    showToast(error.message||'Could not send. Please email kcharnae1@gmail.com.');
+    submitBtn.disabled=false;
+    submitBtn.textContent='Send Inquiry →';
+  }
+}
+// ── TOAST ─────────────────────────────────────────────────────
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+// ── SCROLL REVEAL ─────────────────────────────────────────────
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible')}
+  });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

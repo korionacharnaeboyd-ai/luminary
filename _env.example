@@ -1,0 +1,8 @@
+# Gmail account used to send booking emails
+GMAIL_USER=yourgmail@gmail.com
+
+# Create this in Google Account > Security > App passwords
+GMAIL_APP_PASSWORD=your-16-character-app-password
+
+# Where booking inquiries should be delivered
+TO_EMAIL=kcharnae1@gmail.com
