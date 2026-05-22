@@ -1,4 +1,4 @@
-# Luminary Agency Node.js Booking Site
+# CHARK.CO Agency Node.js Booking Site
 
 This version uses your HTML/CSS/JS frontend plus a Node.js Vercel serverless function that emails booking inquiries to `kcharnae1@gmail.com`.
 
